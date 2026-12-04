@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#110C16"/>
+    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#1B1422"/>
+    <SolidColorBrush x:Key="AppSurface2Brush" Color="#261C30"/>
+    <SolidColorBrush x:Key="AppTextBrush" Color="#F5EEF6"/>
+    <SolidColorBrush x:Key="AppText2Brush" Color="#B9AAC2"/>
+    <SolidColorBrush x:Key="AppLineBrush" Color="#33273D"/>
+    <SolidColorBrush x:Key="AppControlBrush" Color="#7E6C8A"/>
+    <SolidColorBrush x:Key="AppAccentBrush" Color="#C9A9C4"/>
+    <SolidColorBrush x:Key="AppOnAccentBrush" Color="#23102F"/>
+    <SolidColorBrush x:Key="AppTintBrush" Color="#23102F"/>
+    <SolidColorBrush x:Key="AppOnTintBrush" Color="#3A2650"/>
+    <SolidColorBrush x:Key="AppOnTint10Brush" Color="#3A26501A"/>
+    <SolidColorBrush x:Key="AppOnTint20Brush" Color="#3A265033"/>
+    <SolidColorBrush x:Key="AppSuccessBrush" Color="#7FD9B1"/>
+    <SolidColorBrush x:Key="AppOnSuccessBrush" Color="#15302A"/>
+    <SolidColorBrush x:Key="AppWarningBrush" Color="#EDC47A"/>
+    <SolidColorBrush x:Key="AppOnWarningBrush" Color="#352A16"/>
+    <SolidColorBrush x:Key="AppDangerBrush" Color="#FF9DB3"/>
+    <SolidColorBrush x:Key="AppOnDangerBrush" Color="#3B1824"/>
+</ResourceDictionary>
