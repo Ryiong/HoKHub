@@ -11,8 +11,8 @@
     <SolidColorBrush x:Key="AppOnAccentBrush" Color="#23102F"/>
     <SolidColorBrush x:Key="AppTintBrush" Color="#23102F"/>
     <SolidColorBrush x:Key="AppOnTintBrush" Color="#3A2650"/>
-    <SolidColorBrush x:Key="AppOnTint10Brush" Color="#3A26501A"/>
-    <SolidColorBrush x:Key="AppOnTint20Brush" Color="#3A265033"/>
+    <SolidColorBrush x:Key="AppOnTint10Brush" Color="#1A3A2650"/>
+    <SolidColorBrush x:Key="AppOnTint20Brush" Color="#333A2650"/>
     <SolidColorBrush x:Key="AppSuccessBrush" Color="#7FD9B1"/>
     <SolidColorBrush x:Key="AppOnSuccessBrush" Color="#15302A"/>
     <SolidColorBrush x:Key="AppWarningBrush" Color="#EDC47A"/>
