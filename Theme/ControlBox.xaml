@@ -1,0 +1,265 @@
+﻿<UserControl x:Class="HoKHub.Theme.ControlBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Animations.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="CloseDotStyle" TargetType="Button">
+                <Setter Property="Width" Value="16"/>
+                <Setter Property="Height" Value="16"/>
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="scale"/>
+                                </Grid.RenderTransform>
+                                <Viewbox>
+                                    <Grid Width="48" Height="48">
+                                        <Ellipse Fill="#FF5F57" Stroke="#E0443E" StrokeThickness="2"/>
+                                        <Path x:Name="icon" Opacity="0" Data="M 16,16 L 32,32 M 32,16 L 16,32" Stroke="#7A0000" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    </Grid>
+                                </Viewbox>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="icon" Property="Opacity" Value="1"/>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="0.88" Duration="0:0:0.15" EasingFunction="{StaticResource SmoothEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="0.88" Duration="0:0:0.15" EasingFunction="{StaticResource SmoothEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="0.75" Duration="0:0:0.1" EasingFunction="{StaticResource SmoothEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="0.75" Duration="0:0:0.1" EasingFunction="{StaticResource SmoothEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="1" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="1" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="MinimizeDotStyle" TargetType="Button">
+                <Setter Property="Width" Value="16"/>
+                <Setter Property="Height" Value="16"/>
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="scale"/>
+                                </Grid.RenderTransform>
+                                <Viewbox>
+                                    <Grid Width="48" Height="48">
+                                        <Ellipse Fill="#FEBC2E" Stroke="#DEA123" StrokeThickness="2"/>
+                                        <Path x:Name="icon" Opacity="0" Data="M 13,24 L 35,24" Stroke="#985700" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    </Grid>
+                                </Viewbox>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="icon" Property="Opacity" Value="1"/>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="0.88" Duration="0:0:0.15" EasingFunction="{StaticResource SmoothEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="0.88" Duration="0:0:0.15" EasingFunction="{StaticResource SmoothEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="0.75" Duration="0:0:0.1" EasingFunction="{StaticResource SmoothEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="0.75" Duration="0:0:0.1" EasingFunction="{StaticResource SmoothEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="1" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="1" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="MaximizeDotStyle" TargetType="Button">
+                <Setter Property="Width" Value="16"/>
+                <Setter Property="Height" Value="16"/>
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="scale"/>
+                                </Grid.RenderTransform>
+                                <Viewbox>
+                                    <Grid Width="48" Height="48">
+                                        <Ellipse Fill="#28C840" Stroke="#1AAB29" StrokeThickness="2"/>
+                                        <Path x:Name="icon" Opacity="0" Data="M 14,14 L 30,14 L 14,30 Z M 34,34 L 18,34 L 34,18 Z" Fill="#006500"/>
+                                    </Grid>
+                                </Viewbox>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="icon" Property="Opacity" Value="1"/>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="0.88" Duration="0:0:0.15" EasingFunction="{StaticResource SmoothEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="0.88" Duration="0:0:0.15" EasingFunction="{StaticResource SmoothEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="0.75" Duration="0:0:0.1" EasingFunction="{StaticResource SmoothEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="0.75" Duration="0:0:0.1" EasingFunction="{StaticResource SmoothEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                         To="1" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                                <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                         To="1" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Margin="8" RenderTransformOrigin="0.5,0.5"
+          WindowChrome.IsHitTestVisibleInChrome="True">
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="boxScale"/>
+        </Grid.RenderTransform>
+        <Grid.Triggers>
+            <EventTrigger RoutedEvent="UIElement.MouseEnter">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="boxScale" Storyboard.TargetProperty="ScaleX"
+                                         To="1.2" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                        <DoubleAnimation Storyboard.TargetName="boxScale" Storyboard.TargetProperty="ScaleY"
+                                         To="1.2" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="UIElement.MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="boxScale" Storyboard.TargetProperty="ScaleX"
+                                         To="1" Duration="0:0:0.3" EasingFunction="{StaticResource SmoothEase}"/>
+                        <DoubleAnimation Storyboard.TargetName="boxScale" Storyboard.TargetProperty="ScaleY"
+                                         To="1" Duration="0:0:0.3" EasingFunction="{StaticResource SmoothEase}"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Grid.Triggers>
+
+        <Border CornerRadius="14" Background="{DynamicResource AppSurfaceBrush}"
+                Effect="{DynamicResource AppHardShadow}"/>
+        <StackPanel Orientation="Horizontal" Margin="6" Background="Transparent">
+            <Button Style="{StaticResource CloseDotStyle}" Click="Close_Click" ToolTip="Đóng"/>
+            <Button Style="{StaticResource MinimizeDotStyle}" Click="Minimize_Click" ToolTip="Thu nhỏ"/>
+            <Button Style="{StaticResource MaximizeDotStyle}" Click="Maximize_Click" ToolTip="Phóng to / Khôi phục"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

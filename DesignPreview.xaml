@@ -6,110 +6,104 @@
         xmlns:local="clr-namespace:HoKHub"
         xmlns:theme="clr-namespace:HoKHub.Theme"
         mc:Ignorable="d" Background="{DynamicResource AppBackgroundBrush}"
-        Title="DesignPreview" Height="450" Width="800">
-    <!--<Window.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Theme/Color.Light.xaml"/>
-                <ResourceDictionary Source="Theme/Typography.xaml"/>
-                <ResourceDictionary Source="Theme/Components.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </Window.Resources>-->
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20">
-            <Button x:Name="ThemeButton" HorizontalAlignment="Right" Margin="0,0,8,16" Style="{DynamicResource PrimaryButtonStyle}" Click="ThemeButton_Click"/>
-            <TextBlock Text="Button"
-                       Style="{StaticResource Title28TextStyle}"
-                       Margin="0,0,0,16"/>
-            <WrapPanel Margin="0,0,0,32">
-                <Button Content="Button"
-                        Width="160"
-                        Style="{DynamicResource PrimaryButtonStyle}"/>
-                <Button Content="Button"
-                        Width="160"
-                        Style="{DynamicResource SecondaryButtonStyle}"/>
-                <Button Content="Button"
-                        Width="160"
-                        Style="{DynamicResource BorderButtonStyle}"/>
-                <Button Content="Button"
-                        Width="160"
-                        Style="{DynamicResource DangerButtonStyle}"/>
-                <Button Content="Button"
-                        Width="160"
-                        Style="{DynamicResource ButtonStyle}"/>
-            </WrapPanel>
-            <TextBlock Text="Input"
-           Style="{StaticResource Title28TextStyle}"
-           Margin="0,0,0,16"/>
-            <WrapPanel>
-                <TextBox x:Name="NameInput"
-                        Width="200" Height="45"
-                        HorizontalAlignment="Left"
-                        theme:TextBoxHelper.Placeholder="Nhập vào đây..."
-                        Style="{StaticResource InputTextBoxStyle}"/>
-                <TextBox x:Name="SearchInput"
-                        Width="200"
-                        HorizontalAlignment="Left"
-                        theme:TextBoxHelper.Placeholder="Search..."
-                        Style="{StaticResource SearchBoxStyle}"/>
-                <Border Background="{DynamicResource AppSurface2Brush}" CornerRadius="10"
-            Padding="4" Margin="4,0,48,16" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal">
-                        <RadioButton GroupName="Tabs" Content="Label" IsChecked="True" Style="{StaticResource SegmentStyle}"/>
-                        <RadioButton GroupName="Tabs" Content="Label" Style="{StaticResource SegmentStyle}"/>
-                        <RadioButton GroupName="Tabs" Content="Label" Style="{StaticResource SegmentStyle}"/>
+        Title="DesignPreview" Height="450" Width="800"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="35" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                        <Setter Property="Margin" Value="7"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="35"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <theme:ControlBox HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,10,0">
+            <theme:ControlBox.LayoutTransform>
+                <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+            </theme:ControlBox.LayoutTransform>
+        </theme:ControlBox>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <Button x:Name="ThemeButton" HorizontalAlignment="Right" Margin="0,0,8,16" Style="{DynamicResource PrimaryButtonStyle}" Click="ThemeButton_Click"/>
+                <TextBlock Text="Button"
+                   Style="{StaticResource Title28TextStyle}"
+                   Margin="0,0,0,16"/>
+                <WrapPanel Margin="0,0,0,32">
+                    <Button Content="Button" Width="160" Style="{DynamicResource PrimaryButtonStyle}"/>
+                    <Button Content="Button" Width="160" Style="{DynamicResource SecondaryButtonStyle}"/>
+                    <Button Content="Button" Width="160" Style="{DynamicResource BorderButtonStyle}"/>
+                    <Button Content="Button" Width="160" Style="{DynamicResource DangerButtonStyle}"/>
+                    <Button Content="Button" Width="160" Style="{DynamicResource ButtonStyle}"/>
+                </WrapPanel>
+                <TextBlock Text="Input" Style="{StaticResource Title28TextStyle}" Margin="0,0,0,16"/>
+                <WrapPanel>
+                    <TextBox x:Name="NameInput" Width="200" Height="45" HorizontalAlignment="Left"
+                             theme:TextBoxHelper.Placeholder="Nhập vào đây..." Style="{StaticResource InputTextBoxStyle}"/>
+                    <TextBox x:Name="SearchInput" Width="200" HorizontalAlignment="Left"
+                             theme:TextBoxHelper.Placeholder="Search..." Style="{StaticResource SearchBoxStyle}"/>
+                    <Border Background="{DynamicResource AppSurface2Brush}" CornerRadius="10" Padding="4" Margin="4,0,48,16" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton GroupName="Tabs" Content="Label" IsChecked="True" Style="{StaticResource SegmentStyle}"/>
+                            <RadioButton GroupName="Tabs" Content="Label" Style="{StaticResource SegmentStyle}"/>
+                            <RadioButton GroupName="Tabs" Content="Label" Style="{StaticResource SegmentStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Margin="0,0,48,16">
+                        <CheckBox IsChecked="True" Style="{StaticResource SwitchStyle}" Margin="0,0,0,12"/>
+                        <CheckBox Style="{StaticResource SwitchStyle}"/>
                     </StackPanel>
-                </Border>
 
-                <StackPanel Margin="0,0,48,16">
-                    <CheckBox IsChecked="True" Style="{StaticResource SwitchStyle}" Margin="0,0,0,12"/>
-                    <CheckBox Style="{StaticResource SwitchStyle}"/>
-                </StackPanel>
-
-                <StackPanel Margin="0,0,48,16">
-                    <CheckBox IsChecked="True" Style="{StaticResource AppCheckBoxStyle}" Margin="0,0,0,24"/>
-                    <CheckBox Style="{StaticResource AppCheckBoxStyle}"/>
-                </StackPanel>
-
-                <StackPanel Margin="0,0,24,16">
-                    <RadioButton GroupName="Choice" Style="{StaticResource AppRadioStyle}" Margin="0,0,0,24"/>
-                    <RadioButton GroupName="Choice" IsChecked="True" Style="{StaticResource AppRadioStyle}"/>
-                </StackPanel>
-
-                <Slider Width="250" Maximum="100" Value="60" VerticalAlignment="Center"
-            Style="{StaticResource AppSliderStyle}"/>
-            </WrapPanel>
-            <TextBlock Text="Chip"
-           Style="{StaticResource Title28TextStyle}"
-           Margin="0,0,0,16"/>
-            <WrapPanel Margin="0,0,0,24">
-                <ContentControl Content="New" Style="{StaticResource BadgeStyle}" Margin="8"/>
-                <ContentControl Content="New" Style="{StaticResource SuccessBadgeStyle}" Margin="8"/>
-                <ContentControl Content="New" Style="{StaticResource WarningBadgeStyle}" Margin="8"/>
-                <ContentControl Content="New" Style="{StaticResource DangerBadgeStyle}" Margin="8"/>
-            </WrapPanel>
-
-            <WrapPanel>
-                <HeaderedContentControl Header="Title" Content="Mô tả"
-                            Style="{StaticResource ImageCardStyle}"
-                            Margin="16" VerticalAlignment="Top"/>
-
-                <StackPanel Margin="16">
-                    <ContentControl Content="Thông báo" Style="{StaticResource ToastStyle}" Margin="0,8,0,22"/>
-                    <ContentControl Content="Thông báo" Style="{StaticResource WarningToastStyle}" Margin="0,0,0,22"/>
-                    <ContentControl Content="Thông báo" Style="{StaticResource DangerToastStyle}"/>
-                </StackPanel>
-
-                <HeaderedContentControl Header="Title" Style="{StaticResource PopupCardStyle}"
-                            Margin="32,24" VerticalAlignment="Top">
-                    <StackPanel>
-                        <TextBlock Text="Mô tả của popup?" HorizontalAlignment="Center"
-                       FontSize="13" Foreground="{DynamicResource AppText2Brush}"/>
-                        <Button Content="Button" Margin="0,22,0,0" Style="{StaticResource ButtonStyle}"/>
+                    <StackPanel Margin="0,0,48,16">
+                        <CheckBox IsChecked="True" Style="{StaticResource AppCheckBoxStyle}" Margin="0,0,0,24"/>
+                        <CheckBox Style="{StaticResource AppCheckBoxStyle}"/>
                     </StackPanel>
-                </HeaderedContentControl>
-            </WrapPanel>
-        </StackPanel>
-    </ScrollViewer>
+
+                    <StackPanel Margin="0,0,24,16">
+                        <RadioButton GroupName="Choice" Style="{StaticResource AppRadioStyle}" Margin="0,0,0,24"/>
+                        <RadioButton GroupName="Choice" IsChecked="True" Style="{StaticResource AppRadioStyle}"/>
+                    </StackPanel>
+
+                    <Slider Width="250" Maximum="100" Value="60" VerticalAlignment="Center" Style="{StaticResource AppSliderStyle}"/>
+                </WrapPanel>
+                <TextBlock Text="Chip" Style="{StaticResource Title28TextStyle}" Margin="0,0,0,16"/>
+                <WrapPanel Margin="0,0,0,24">
+                    <ContentControl Content="New" Style="{StaticResource BadgeStyle}" Margin="8"/>
+                    <ContentControl Content="New" Style="{StaticResource SuccessBadgeStyle}" Margin="8"/>
+                    <ContentControl Content="New" Style="{StaticResource WarningBadgeStyle}" Margin="8"/>
+                    <ContentControl Content="New" Style="{StaticResource DangerBadgeStyle}" Margin="8"/>
+                </WrapPanel>
+
+                <WrapPanel>
+                    <HeaderedContentControl Header="Title" Content="Mô tả"
+                        Style="{StaticResource ImageCardStyle}"
+                        Margin="16" VerticalAlignment="Top"/>
+
+                    <StackPanel Margin="16">
+                        <ContentControl Content="Thông báo" Style="{StaticResource ToastStyle}" Margin="0,8,0,22"/>
+                        <ContentControl Content="Thông báo" Style="{StaticResource WarningToastStyle}" Margin="0,0,0,22"/>
+                        <ContentControl Content="Thông báo" Style="{StaticResource DangerToastStyle}"/>
+                    </StackPanel>
+
+                    <HeaderedContentControl Header="Title" Style="{StaticResource PopupCardStyle}"
+                        Margin="32,24" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Mô tả của popup?" HorizontalAlignment="Center"
+                   FontSize="13" Foreground="{DynamicResource AppText2Brush}"/>
+                            <Button Content="Button" Margin="0,22,0,0" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </HeaderedContentControl>
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </Window>
