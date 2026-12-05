@@ -10,13 +10,17 @@
     <SolidColorBrush x:Key="AppAccentBrush" Color="#6A3D9A"/>
     <SolidColorBrush x:Key="AppOnAccentBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="AppTintBrush" Color="#E8D5E0"/>
-	<SolidColorBrush x:Key="AppOnTintBrush" Color="#4A1A6B"/>
-	<SolidColorBrush x:Key="AppOnTint10Brush" Color="#1A4A1A6B"/>
-	<SolidColorBrush x:Key="AppOnTint20Brush" Color="#334A1A6B"/>
-	<SolidColorBrush x:Key="AppSuccessBrush" Color="#E3F3EC"/>
-	<SolidColorBrush x:Key="AppOnSuccessBrush" Color="#196B4A"/>
-	<SolidColorBrush x:Key="AppWarningBrush" Color="#FBF0D9"/>
-	<SolidColorBrush x:Key="AppOnWarningBrush" Color="#7A4F00"/>
-	<SolidColorBrush x:Key="AppDangerBrush" Color="#FCE6EC"/>
-	<SolidColorBrush x:Key="AppOnDangerBrush" Color="#A61E43"/>
+    <SolidColorBrush x:Key="AppOnTintBrush" Color="#4A1A6B"/>
+    <SolidColorBrush x:Key="AppSuccessBrush" Color="#196B4A"/>
+    <SolidColorBrush x:Key="AppOnSuccessBrush" Color="#E3F3EC"/>
+    <SolidColorBrush x:Key="AppWarningBrush" Color="#7A4F00"/>
+    <SolidColorBrush x:Key="AppOnWarningBrush" Color="#FBF0D9"/>
+    <SolidColorBrush x:Key="AppDangerBrush" Color="#A61E43"/>
+    <SolidColorBrush x:Key="AppOnDangerBrush" Color="#FCE6EC"/>
+
+    <Color x:Key="AppShadowColor">#4A1A6B</Color>
+    <DropShadowEffect x:Key="AppSoftShadow" Color="{StaticResource AppShadowColor}"
+                      Opacity="0.2" BlurRadius="48" ShadowDepth="18" Direction="270"/>
+    <DropShadowEffect x:Key="AppHardShadow" Color="{StaticResource AppShadowColor}"
+                      Opacity="0.1" BlurRadius="16" ShadowDepth="4" Direction="270"/>
 </ResourceDictionary>

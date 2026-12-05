@@ -8,7 +8,10 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Theme/Color.Light.xaml"/>
                 <ResourceDictionary Source="Theme/Typography.xaml"/>
+                <ResourceDictionary Source="Theme/Animations.xaml"/>
                 <ResourceDictionary Source="Theme/Components.xaml"/>
+                <ResourceDictionary Source="Theme/Display.xaml"/>
+                <ResourceDictionary Source="Theme/Input.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
