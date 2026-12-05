@@ -102,8 +102,8 @@
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button x:Name="AddHeroButton" Content="+ Thêm tướng" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,15,0"/>
-                                    <Button x:Name="AddBackgroundButton" Content="+ Thêm background" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right"/>
+                                    <Button x:Name="AddHeroButton" Content="+ Thêm tướng" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,15,0" Click="AddHeroButton_Click"/>
+                                    <Button x:Name="AddBackgroundButton" Content="+ Thêm background" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Click="AddBackgroundButton_Click"/>
                                 </StackPanel>
                             </Grid>
                             <Grid Grid.Row="1">
