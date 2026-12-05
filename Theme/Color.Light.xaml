@@ -23,4 +23,6 @@
                       Opacity="0.2" BlurRadius="48" ShadowDepth="18" Direction="270"/>
     <DropShadowEffect x:Key="AppHardShadow" Color="{StaticResource AppShadowColor}"
                       Opacity="0.1" BlurRadius="16" ShadowDepth="4" Direction="270"/>
+    <DropShadowEffect x:Key="AppShadow" Color="#000000"
+                    Opacity="0.25" BlurRadius="8" ShadowDepth="1" Direction="270"/>
 </ResourceDictionary>

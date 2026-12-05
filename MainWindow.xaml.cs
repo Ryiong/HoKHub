@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using HoKHub.Theme;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,7 @@ namespace HoKHub
         public MainWindow()
         {
             InitializeComponent();
+            MaximizeHelper.Attach(this);
         }
     }
 }

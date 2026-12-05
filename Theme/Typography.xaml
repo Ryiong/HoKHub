@@ -1,31 +1,59 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- FontFamily -->
+
+    <FontFamily x:Key="FontBold">
+        pack://application:,,,/Assets/Fonts/Manrope-Bold.ttf#Manrope
+    </FontFamily>
+    <FontFamily x:Key="FontMedium">
+        pack://application:,,,/Assets/Fonts/Manrope-Medium.ttf#Manrope
+    </FontFamily>
+    <FontFamily x:Key="FontRegular">
+        pack://application:,,,/Assets/Fonts/Manrope-Regular.ttf#Manrope
+    </FontFamily>
+    <FontFamily x:Key="FontLight">
+        pack://application:,,,/Assets/Fonts/Manrope-Light.ttf#Manrope
+    </FontFamily>
+
     <Style x:Key="Display56TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="56"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontBold}"/>
     </Style>
 
     <Style x:Key="LargeTitle34TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="34"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontBold}"/>
     </Style>
 
     <Style x:Key="Title28TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="28"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontMedium}"/>
+    </Style>
+
+    <Style x:Key="Title22TextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontMedium}"/>
     </Style>
 
     <Style x:Key="Body17TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="17"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontRegular}"/>
     </Style>
 
     <Style x:Key="Footnote13TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontLight}"/>
+        <Setter Property="FontWeight" Value="Light"/>
     </Style>
 </ResourceDictionary>
