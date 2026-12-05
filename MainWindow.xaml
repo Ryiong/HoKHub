@@ -63,7 +63,7 @@
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="Preview" Style="{DynamicResource Title17TextStyle}"/>
                     <Grid Grid.Row="1"></Grid>
-                    <Button Grid.Row="2" Content="Xuất ảnh" Height="40" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,50,5"/>
+                    <Button Grid.Row="2" Content="Xuất ảnh" Height="30" FontSize="12" Padding="5" Width="100" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,50,5"/>
                 </Grid>
                 <Border Grid.Row="1" x:Name="UI" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="0,0,16,16" ClipToBounds="True" Effect="{DynamicResource AppSoftShadow}" Padding="15, 8">
                     <Grid>
@@ -76,14 +76,77 @@
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Bảng điều khiển" Style="{DynamicResource Title17TextStyle}"/>
+                            <TextBlock Grid.Column="0" FontSize="15" Text="Bảng điều khiển" Style="{DynamicResource Title17TextStyle}"/>
                             <StackPanel Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal">
-                                <TextBlock Text="Sáng" Style="{DynamicResource Body17TextStyle}" FontSize="14" VerticalAlignment="Center"/>
+                                <TextBlock Text="Sáng" Style="{DynamicResource Body17TextStyle}" FontSize="12" VerticalAlignment="Center"/>
                                 <CheckBox x:Name="ThemeSwitch" Style="{StaticResource SwitchStyle}" Margin="20, 0" ToolTip="Chuyển chế độ" WindowChrome.IsHitTestVisibleInChrome="True" Click="ThemeSwitch_Click"/>
-                                <TextBlock Text="Tối" Style="{DynamicResource Body17TextStyle}" FontSize="14" VerticalAlignment="Center"/>
+                                <TextBlock Text="Tối" Style="{DynamicResource Body17TextStyle}" FontSize="12" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Grid>
-                        <Grid Grid.Row="1"></Grid>
+                        <Grid Grid.Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                    <TextBlock Text="Số lượt cấm" FontSize="13" Style="{DynamicResource Title17TextStyle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                    <ComboBox Width="150" Height="25" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource AppComboBoxStyle}" theme:TextBoxHelper.Placeholder="Chọn số lượng...">
+                                        <ComboBoxItem Content="4"/>
+                                        <ComboBoxItem Content="5"/>
+                                        <ComboBoxItem Content="6"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="AddHeroButton" Content="+ Thêm tướng" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,15,0"/>
+                                    <Button x:Name="AddBackgroundButton" Content="+ Thêm background" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3*"/>
+                                    <ColumnDefinition Width="7*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Background" FontSize="13" Style="{DynamicResource Title17TextStyle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                    <ScrollViewer x:Name="BackgroundDisplay" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+                                        <WrapPanel>
+                                            
+                                        </WrapPanel>
+                                    </ScrollViewer>
+                                </Grid>
+                                <Grid Grid.Column="1">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" Background="{DynamicResource AppSurface2Brush}" CornerRadius="10" Padding="4" Margin="0,4,0,0" VerticalAlignment="Top" HorizontalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton GroupName="Tabs" Content="Tất cả" IsChecked="True" Style="{StaticResource SegmentStyle}"/>
+                                            <RadioButton GroupName="Tabs" Content="Đỡ đòn" Style="{StaticResource SegmentStyle}"/>
+                                            <RadioButton GroupName="Tabs" Content="Đấu sĩ" Style="{StaticResource SegmentStyle}"/>
+                                            <RadioButton GroupName="Tabs" Content="Sát thủ" Style="{StaticResource SegmentStyle}"/>
+                                            <RadioButton GroupName="Tabs" Content="Pháp sư" Style="{StaticResource SegmentStyle}"/>
+                                            <RadioButton GroupName="Tabs" Content="Xạ thủ" Style="{StaticResource SegmentStyle}"/>
+                                            <RadioButton GroupName="Tabs" Content="Trợ thủ" Style="{StaticResource SegmentStyle}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ScrollViewer x:Name="HeroDisplay" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+                                        <WrapPanel>
+
+                                        </WrapPanel>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Grid>
+                        </Grid>
                     </Grid>
                 </Border>
                 

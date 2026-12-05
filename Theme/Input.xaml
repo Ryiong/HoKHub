@@ -16,7 +16,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="16">
+                        CornerRadius="12">
                         <Grid Margin="{TemplateBinding Padding}">
                             <TextBlock x:Name="placeholder"
                                    Text="{Binding Path=(theme:TextBoxHelper.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
@@ -94,13 +94,13 @@
 
     <Style x:Key="SegmentStyle" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
-        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontSize" Value="10"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Grid x:Name="root" Background="Transparent" MinWidth="95" Height="40"
+                    <Grid x:Name="root" Background="Transparent" MinWidth="75" Height="30"
                       RenderTransformOrigin="0.5,0.5">
                         <Grid.RenderTransform>
                             <ScaleTransform x:Name="pressScale"/>
@@ -152,8 +152,8 @@
                         <Grid.RenderTransform>
                             <ScaleTransform x:Name="pressScale"/>
                         </Grid.RenderTransform>
-                        <Border CornerRadius="12" Background="{DynamicResource AppTintBrush}"/>
-                        <Border x:Name="onTrack" CornerRadius="12" Opacity="0"
+                        <Border CornerRadius="11" Background="{DynamicResource AppTintBrush}"/>
+                        <Border x:Name="onTrack" CornerRadius="11" Opacity="0"
                             Background="{DynamicResource AppAccentBrush}"/>
                         <Ellipse Width="19" Height="19" Margin="3,0" Fill="White"
                              HorizontalAlignment="Left">
@@ -400,6 +400,157 @@
                             </Track.IncreaseRepeatButton>
                         </Track>
                     </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AppComboBoxItemStyle" TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="itemBorder" CornerRadius="10" Margin="0,1" Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource AppSurface2Brush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource AppTintBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AppOnTintBrush}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="itemBorder" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ComboToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="Transparent"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="AppComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="{DynamicResource AppSurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AppControlBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="Padding" Value="16,0,12,0"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="MaxDropDownHeight" Value="260"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource AppComboBoxItemStyle}"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid x:Name="root">
+                        <Border x:Name="border" CornerRadius="12"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"/>
+
+                        <Grid Margin="{TemplateBinding Padding}" IsHitTestVisible="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="placeholder" Visibility="Collapsed"
+                                       Text="{Binding Path=(theme:TextBoxHelper.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                                       Foreground="{DynamicResource AppText2Brush}"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            <ContentPresenter VerticalAlignment="Center"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+                            <Path Grid.Column="1" Margin="8,0,0,0" Width="12" Height="7"
+                                  VerticalAlignment="Center" Stretch="Uniform"
+                                  Data="M 0,0 L 6,6 L 12,0" StrokeThickness="2"
+                                  Stroke="{DynamicResource AppText2Brush}"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  RenderTransformOrigin="0.5,0.5">
+                                <Path.RenderTransform>
+                                    <RotateTransform x:Name="arrowRotate"/>
+                                </Path.RenderTransform>
+                            </Path>
+                        </Grid>
+
+                        <ToggleButton Style="{StaticResource ComboToggleStyle}" ClickMode="Press"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+
+                        <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                               HorizontalOffset="-16" VerticalOffset="-10"
+                               IsOpen="{TemplateBinding IsDropDownOpen}">
+                            <Grid x:Name="dropDown" Margin="16" RenderTransformOrigin="0.5,0"
+                                  MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="dropScale"/>
+                                </Grid.RenderTransform>
+                                <Border CornerRadius="12" Background="{DynamicResource AppSurfaceBrush}"
+                                        Effect="{DynamicResource AppHardShadow}"/>
+                                <Border CornerRadius="12" BorderThickness="1" Padding="6"
+                                        BorderBrush="{DynamicResource AppLineBrush}">
+                                    <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                                  VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="SelectedIndex" Value="-1">
+                            <Setter TargetName="placeholder" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AppAccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AppAccentBrush}"/>
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="arrowRotate" Storyboard.TargetProperty="Angle"
+                                                         To="180" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                        <DoubleAnimation Storyboard.TargetName="dropDown" Storyboard.TargetProperty="Opacity"
+                                                         From="0" To="1" Duration="0:0:0.15"/>
+                                        <DoubleAnimation Storyboard.TargetName="dropScale" Storyboard.TargetProperty="ScaleX"
+                                                         From="0.9" To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                        <DoubleAnimation Storyboard.TargetName="dropScale" Storyboard.TargetProperty="ScaleY"
+                                                         From="0.7" To="1" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="arrowRotate" Storyboard.TargetProperty="Angle"
+                                                         To="0" Duration="0:0:0.25" EasingFunction="{StaticResource SmoothEase}"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="root" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
