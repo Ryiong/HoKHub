@@ -31,16 +31,23 @@
 
     <Style x:Key="Title28TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="28"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource FontMedium}"/>
     </Style>
 
     <Style x:Key="Title22TextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="22"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource FontMedium}"/>
+    </Style>
+
+    <Style x:Key="Title17TextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontBold}"/>
     </Style>
 
     <Style x:Key="Body17TextStyle" TargetType="TextBlock">

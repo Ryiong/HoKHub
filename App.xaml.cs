@@ -1,4 +1,5 @@
-﻿using System.Configuration;
+﻿using HoKHub.Theme;
+using System.Configuration;
 using System.Data;
 using System.Windows;
 
@@ -12,7 +13,7 @@ namespace HoKHub
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            
+            ThemeManager.Initialize();
         }
     }
 

@@ -147,15 +147,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
-                    <Grid x:Name="root" Width="64" Height="36" Background="Transparent"
+                    <Grid x:Name="root" Width="40" Height="22.5" Background="Transparent"
                       RenderTransformOrigin="0.5,0.5">
                         <Grid.RenderTransform>
                             <ScaleTransform x:Name="pressScale"/>
                         </Grid.RenderTransform>
-                        <Border CornerRadius="18" Background="{DynamicResource AppTintBrush}"/>
-                        <Border x:Name="onTrack" CornerRadius="18" Opacity="0"
+                        <Border CornerRadius="12" Background="{DynamicResource AppTintBrush}"/>
+                        <Border x:Name="onTrack" CornerRadius="12" Opacity="0"
                             Background="{DynamicResource AppAccentBrush}"/>
-                        <Ellipse Width="30" Height="30" Margin="3,0" Fill="White"
+                        <Ellipse Width="19" Height="19" Margin="3,0" Fill="White"
                              HorizontalAlignment="Left">
                             <Ellipse.RenderTransform>
                                 <TranslateTransform x:Name="thumbMove"/>
@@ -168,7 +168,7 @@
                                 <BeginStoryboard>
                                     <Storyboard>
                                         <DoubleAnimation Storyboard.TargetName="thumbMove" Storyboard.TargetProperty="X"
-                                                     To="28" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
+                                                     To="15" Duration="0:0:0.4" EasingFunction="{StaticResource SpringEase}"/>
                                         <DoubleAnimation Storyboard.TargetName="onTrack" Storyboard.TargetProperty="Opacity"
                                                      To="1" Duration="0:0:0.2"/>
                                     </Storyboard>

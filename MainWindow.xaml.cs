@@ -21,6 +21,12 @@ namespace HoKHub
         {
             InitializeComponent();
             MaximizeHelper.Attach(this);
+            ThemeSwitch.IsChecked = ThemeManager.Current == AppTheme.Dark;
+        }
+
+        private void ThemeSwitch_Click(object sender, RoutedEventArgs e)
+        {
+            ThemeManager.Toggle();
         }
     }
 }
