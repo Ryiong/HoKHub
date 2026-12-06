@@ -555,4 +555,134 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style x:Key="CardItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Margin" Value="4"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="card" CornerRadius="12" BorderThickness="2" Padding="3"
+                        Background="{DynamicResource AppSurface2Brush}"
+                        BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="scale"/>
+                        </Border.RenderTransform>
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                     To="1.06" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                        <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                     To="1.06" Duration="0:0:0.35" EasingFunction="{StaticResource SpringEase}"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleX"
+                                                     To="1" Duration="0:0:0.2" EasingFunction="{StaticResource SmoothEase}"/>
+                                        <DoubleAnimation Storyboard.TargetName="scale" Storyboard.TargetProperty="ScaleY"
+                                                     To="1" Duration="0:0:0.2" EasingFunction="{StaticResource SmoothEase}"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource AppAccentBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CardListStyle" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource CardItemStyle}"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="AppMenuItemStyle" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource AppOnDangerBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="bd" CornerRadius="8" Padding="14,8" Background="Transparent">
+                        <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource AppDangerBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AppContextMenuStyle" TargetType="ContextMenu">
+        <Setter Property="HasDropShadow" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Grid x:Name="root" Margin="14" RenderTransformOrigin="0.2,0">
+                        <Grid.RenderTransform>
+                            <ScaleTransform x:Name="appearScale"/>
+                        </Grid.RenderTransform>
+                        <Border CornerRadius="12" Background="{DynamicResource AppSurfaceBrush}"
+                        Effect="{DynamicResource AppHardShadow}"/>
+                        <Border CornerRadius="12" BorderThickness="1" Padding="4"
+                        BorderBrush="{DynamicResource AppLineBrush}">
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                            <BeginStoryboard Storyboard="{StaticResource AppearBounce}"/>
+                        </EventTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <DataTemplate x:Key="HeroCardTemplate">
+        <StackPanel Width="128" Background="Transparent" ToolTip="{Binding Name}"
+            ContextMenu="{DynamicResource HeroMenu}">
+            <Border Width="64" Height="64" CornerRadius="9">
+                <Border.Background>
+                    <ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill"/>
+                </Border.Background>
+            </Border>
+            <TextBlock Text="{Binding Name}" FontSize="11" Margin="0,3,0,0" TextAlignment="Center"
+                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource AppTextBrush}"/>
+        </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="BackgroundCardTemplate">
+        <StackPanel Width="128" Background="Transparent" ToolTip="{Binding Name}" ContextMenu="{DynamicResource BackgroundMenu}">
+            <Border Height="72" CornerRadius="9">
+                <Border.Background>
+                    <ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill"/>
+                </Border.Background>
+            </Border>
+            <TextBlock Text="{Binding Name}" FontSize="11" Margin="0,3,0,0" TextAlignment="Center"
+                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource AppTextBrush}"/>
+        </StackPanel>
+    </DataTemplate>
+
 </ResourceDictionary>

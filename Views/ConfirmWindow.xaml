@@ -1,0 +1,29 @@
+﻿<Window x:Class="HoKHub.Views.ConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Xác nhận"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="64" Background="Transparent" MouseLeftButtonDown="Drag">
+        <HeaderedContentControl x:Name="Card" Style="{StaticResource PopupCardStyle}">
+            <StackPanel>
+                <TextBlock x:Name="MessageText" HorizontalAlignment="Center" TextAlignment="Center"
+                           TextWrapping="Wrap" FontSize="13"
+                           Foreground="{DynamicResource AppText2Brush}"/>
+                <Grid Margin="0,22,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="CancelButton" Content="Hủy" Padding="0,10" IsCancel="True"
+                            Style="{StaticResource ButtonStyle}"/>
+                    <Button x:Name="OkButton" Grid.Column="2" Padding="0,10" IsDefault="True"
+                            Click="Ok_Click" Style="{StaticResource DangerButtonStyle}"/>
+                </Grid>
+            </StackPanel>
+        </HeaderedContentControl>
+    </Grid>
+</Window>

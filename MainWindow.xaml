@@ -5,12 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HoKHub"
         xmlns:theme="clr-namespace:HoKHub.Theme"
+        xmlns:views="clr-namespace:HoKHub.Views"
         mc:Ignorable="d"
         Title="HoKHub"
         Background="Transparent"
         WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize"
         Height="768" Width="1024" WindowStartupLocation="CenterScreen" Icon="Assets/Logo_HEV.png" AllowDrop="True"
-        MinHeight="384" MinWidth="512">
+        MinHeight="744" MinWidth="700">
+    <Window.Resources>
+        <ContextMenu x:Key="HeroMenu" x:Shared="False" Style="{StaticResource AppContextMenuStyle}">
+            <MenuItem Header="Xóa tướng" Style="{StaticResource AppMenuItemStyle}" Click="DeleteHero_Click"/>
+        </ContextMenu>
+        <ContextMenu x:Key="BackgroundMenu" x:Shared="False" Style="{StaticResource AppContextMenuStyle}">
+            <MenuItem Header="Xóa background" Style="{StaticResource AppMenuItemStyle}" Click="DeleteBackground_Click"/>
+        </ContextMenu>
+    </Window.Resources>
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="35" ResizeBorderThickness="14" GlassFrameThickness="0" CornerRadius="16" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
@@ -62,8 +71,10 @@
                         <RowDefinition Height="50"/>
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="Preview" Style="{DynamicResource Title17TextStyle}"/>
-                    <Grid Grid.Row="1"></Grid>
-                    <Button Grid.Row="2" Content="Xuất ảnh" Height="30" FontSize="12" Padding="5" Width="100" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,50,5"/>
+                    <Viewbox Grid.Row="1" Stretch="Uniform">
+                        <views:BanPickPreview x:Name="BanPick"/>
+                    </Viewbox>
+                    <Button Grid.Row="2" Content="Xuất ảnh" Click="Export_Click" Height="30" FontSize="12" Padding="5" Width="100" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,50,5"/>
                 </Grid>
                 <Border Grid.Row="1" x:Name="UI" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="0,0,16,16" ClipToBounds="True" Effect="{DynamicResource AppSoftShadow}" Padding="15, 8">
                     <Grid>
@@ -89,21 +100,21 @@
                                 <RowDefinition/>
                             </Grid.RowDefinitions>
                             <Grid Grid.Row="0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Số lượt cấm" FontSize="13" Style="{DynamicResource Title17TextStyle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
-                                    <ComboBox Width="150" Height="25" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource AppComboBoxStyle}" theme:TextBoxHelper.Placeholder="Chọn số lượng...">
+                                    <ComboBox x:Name="BanCountBox" SelectedIndex="1" SelectionChanged="BanCount_Changed" Width="150" Height="25" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource AppComboBoxStyle}" theme:TextBoxHelper.Placeholder="Chọn số lượng...">
                                         <ComboBoxItem Content="4"/>
                                         <ComboBoxItem Content="5"/>
                                         <ComboBoxItem Content="6"/>
                                     </ComboBox>
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button x:Name="AddHeroButton" Content="+ Thêm tướng" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,15,0" Click="AddHeroButton_Click"/>
-                                    <Button x:Name="AddBackgroundButton" Content="+ Thêm background" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Click="AddBackgroundButton_Click"/>
+                                    <TextBox Tag="A" Text="Đội A" Width="110" Height="25" FontSize="12" Margin="20,0,8,0"
+VerticalAlignment="Center" Style="{StaticResource InputTextBoxStyle}"
+TextChanged="TeamName_Changed"/>
+                                    <TextBox Tag="B" Text="Đội B" Width="110" Height="25" FontSize="12"
+VerticalAlignment="Center" Style="{StaticResource InputTextBoxStyle}"
+TextChanged="TeamName_Changed"/>
+                                    <Button x:Name="AddHeroButton" Content="+ Thêm tướng" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="50,0,15,0" Click="AddHero_Click"/>
+                                    <Button x:Name="AddBackgroundButton" Content="+ Thêm background" Height="30" FontSize="12" Padding="5" Width="160" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Click="AddBackground_Click"/>
                                 </StackPanel>
                             </Grid>
                             <Grid Grid.Row="1">
@@ -117,39 +128,34 @@
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
                                     <TextBlock Grid.Row="0" Text="Background" FontSize="13" Style="{DynamicResource Title17TextStyle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
-                                    <ScrollViewer x:Name="BackgroundDisplay" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
-                                        <WrapPanel>
-                                            
-                                        </WrapPanel>
-                                    </ScrollViewer>
+                                    <ListBox x:Name="BackgroundDisplay" Grid.Row="1" Style="{StaticResource CardListStyle}" ItemTemplate="{StaticResource BackgroundCardTemplate}" SelectionChanged="BackgroundDisplay_Selected"/>
                                 </Grid>
                                 <Grid Grid.Column="1">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="50"/>
                                         <RowDefinition/>
                                     </Grid.RowDefinitions>
-                                    <Border Grid.Row="0" Background="{DynamicResource AppSurface2Brush}" CornerRadius="10" Padding="4" Margin="0,4,0,0" VerticalAlignment="Top" HorizontalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal">
-                                            <RadioButton GroupName="Tabs" Content="Tất cả" IsChecked="True" Style="{StaticResource SegmentStyle}"/>
-                                            <RadioButton GroupName="Tabs" Content="Đỡ đòn" Style="{StaticResource SegmentStyle}"/>
-                                            <RadioButton GroupName="Tabs" Content="Đấu sĩ" Style="{StaticResource SegmentStyle}"/>
-                                            <RadioButton GroupName="Tabs" Content="Sát thủ" Style="{StaticResource SegmentStyle}"/>
-                                            <RadioButton GroupName="Tabs" Content="Pháp sư" Style="{StaticResource SegmentStyle}"/>
-                                            <RadioButton GroupName="Tabs" Content="Xạ thủ" Style="{StaticResource SegmentStyle}"/>
-                                            <RadioButton GroupName="Tabs" Content="Trợ thủ" Style="{StaticResource SegmentStyle}"/>
-                                        </StackPanel>
-                                    </Border>
-                                    <ScrollViewer x:Name="HeroDisplay" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
-                                        <WrapPanel>
-
-                                        </WrapPanel>
-                                    </ScrollViewer>
+                                    <Viewbox Grid.Row="0" StretchDirection="DownOnly" VerticalAlignment="Top">
+                                        <Border Grid.Row="0" Background="{DynamicResource AppSurface2Brush}" CornerRadius="10" Padding="4" Margin="0,4,0,0" VerticalAlignment="Top" HorizontalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal">
+                                                <RadioButton GroupName="Tabs" Content="Tất cả" Tag="None" Checked="RoleTab_Checked" IsChecked="True" Style="{StaticResource SegmentStyle}"/>
+                                                <RadioButton GroupName="Tabs" Content="Đỡ đòn" Tag="Tank" Checked="RoleTab_Checked" Style="{StaticResource SegmentStyle}"/>
+                                                <RadioButton GroupName="Tabs" Content="Đấu sĩ" Tag="Fighter" Checked="RoleTab_Checked" Style="{StaticResource SegmentStyle}"/>
+                                                <RadioButton GroupName="Tabs" Content="Sát thủ" Tag="Assassin" Checked="RoleTab_Checked" Style="{StaticResource SegmentStyle}"/>
+                                                <RadioButton GroupName="Tabs" Content="Pháp sư" Tag="Mage" Checked="RoleTab_Checked" Style="{StaticResource SegmentStyle}"/>
+                                                <RadioButton GroupName="Tabs" Content="Xạ thủ" Tag="Marksman" Checked="RoleTab_Checked" Style="{StaticResource SegmentStyle}"/>
+                                                <RadioButton GroupName="Tabs" Content="Trợ thủ" Tag="Support" Checked="RoleTab_Checked" Style="{StaticResource SegmentStyle}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Viewbox>
+                                    <ListBox x:Name="HeroDisplay" Grid.Row="1" Style="{StaticResource CardListStyle}"
+                                     ItemTemplate="{StaticResource HeroCardTemplate}" SelectionChanged="HeroDisplay_Selected"/>
                                 </Grid>
                             </Grid>
                         </Grid>
                     </Grid>
                 </Border>
-                
+
             </Grid>
         </Grid>
     </Grid>
