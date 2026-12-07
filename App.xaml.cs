@@ -12,6 +12,7 @@ namespace HoKHub
     {
         protected override void OnStartup(StartupEventArgs e)
         {
+            HoKHub.Services.SeedData.Apply();
             base.OnStartup(e);
             ThemeManager.Initialize();
         }

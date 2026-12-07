@@ -175,9 +175,17 @@
                 </Grid.ColumnDefinitions>
                 <ItemsControl Grid.Column="0" ItemsSource="{Binding PicksA}"
                               ItemTemplate="{StaticResource PickSlotTemplate}" ItemsPanel="{StaticResource RowPanel}"/>
-                <TextBlock Grid.Column="1" Text="VS" Foreground="White" FontSize="110" FontWeight="Black"
-                           FontStyle="Italic" HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Opacity="0.9"/>
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="1" Text="VS" Foreground="White" FontSize="80" FontWeight="Black"
+           FontStyle="Italic" HorizontalAlignment="Center" VerticalAlignment="Center"
+           Opacity="0.9"/>
+                    <Image Grid.Row="2" Source="/Assets/Logo_HEV.png" Width="100" VerticalAlignment="Bottom"/>
+                </Grid>
                 <ItemsControl Grid.Column="2" ItemsSource="{Binding PicksB}"
                               ItemTemplate="{StaticResource PickSlotTemplate}" ItemsPanel="{StaticResource RowPanel}"/>
             </Grid>
