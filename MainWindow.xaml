@@ -61,20 +61,22 @@
             </theme:ControlBox>
             <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition x:Name="PreviewRow" Height="465*"/>
+                    <RowDefinition x:Name="PanelRow" Height="244*"/>
                 </Grid.RowDefinitions>
-                <Grid Grid.Row="0" x:Name="Preview" Margin="10, 0">
+                <Grid Grid.Row="0" x:Name="Preview" Margin="10,0,10,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="35"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="50"/>
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="Preview" Style="{DynamicResource Title17TextStyle}"/>
-                    <Viewbox Grid.Row="1" Stretch="Uniform">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="TogglePanelButton" Content="Ẩn bảng điều khiển" Click="TogglePanel_Click" Height="26" FontSize="12" Padding="12,0" Margin="0,0,8,0" Style="{StaticResource SecondaryButtonStyle}"/>
+                        <Button Content="Xuất ảnh" Click="Export_Click" Height="30" FontSize="12" Padding="5" Width="100" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,50,0"/>
+                    </StackPanel>
+                    <Viewbox Grid.Row="1" Stretch="Uniform" Margin="0,0,0,10">
                         <views:BanPickPreview x:Name="BanPick"/>
                     </Viewbox>
-                    <Button Grid.Row="2" Content="Xuất ảnh" Click="Export_Click" Height="30" FontSize="12" Padding="5" Width="100" Style="{DynamicResource PrimaryButtonStyle}" HorizontalAlignment="Right" Margin="0,0,50,5"/>
                 </Grid>
                 <Border Grid.Row="1" x:Name="UI" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="0,0,16,16" ClipToBounds="True" Effect="{DynamicResource AppSoftShadow}" Padding="15, 8">
                     <Grid>

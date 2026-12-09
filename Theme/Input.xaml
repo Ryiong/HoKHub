@@ -662,7 +662,7 @@
         </Setter>
     </Style>
     <DataTemplate x:Key="HeroCardTemplate">
-        <StackPanel Width="128" Background="Transparent" ToolTip="{Binding Name}"
+        <StackPanel Width="100" Background="Transparent" ToolTip="{Binding Name}"
             ContextMenu="{DynamicResource HeroMenu}">
             <Border Width="64" Height="64" CornerRadius="9">
                 <Border.Background>
@@ -674,7 +674,7 @@
         </StackPanel>
     </DataTemplate>
     <DataTemplate x:Key="BackgroundCardTemplate">
-        <StackPanel Width="128" Background="Transparent" ToolTip="{Binding Name}" ContextMenu="{DynamicResource BackgroundMenu}">
+        <StackPanel Width="100" Background="Transparent" ToolTip="{Binding Name}" ContextMenu="{DynamicResource BackgroundMenu}">
             <Border Height="72" CornerRadius="9">
                 <Border.Background>
                     <ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill"/>
